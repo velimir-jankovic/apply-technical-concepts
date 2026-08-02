@@ -18,4 +18,4 @@ jobs:
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install --yes ffmpeg
       - name: Run synthetic evidence extraction
-        run: python skills/technical-video-evidence/scripts/extract_video_evidence.py self-test
+        run: python skills/apply-technical-concepts/scripts/extract_video_evidence.py self-test

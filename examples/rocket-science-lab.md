@@ -1,6 +1,6 @@
-# Forward test: Rocket Science Lab
+# Proof of concept: Rocket Science Lab
 
-This independent task tested whether the skill could find a proportionate proof inside a complex production talk instead of attempting a superficial Rocket League clone.
+This independent forward test asked the skill to implement a proportionate concept from a complex production talk instead of attempting a superficial Rocket League clone.
 
 ## Input
 
@@ -8,7 +8,7 @@ This independent task tested whether the skill could find a proportionate proof 
 - **Task:** Build the smallest runnable artifact that faithfully demonstrates the talk's most reusable core techniques and choose a proof strategy suited to the complexity.
 - **Context supplied:** The skill, the video URL, and the neutral task above.
 
-## Evidence-to-implementation chain
+## Concept-to-implementation trace
 
 | Class | Video evidence | Resulting decision |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ This independent task tested whether the skill could find a proportionate proof 
 | Stated + shown | [42:25–43:18](https://www.youtube.com/watch?v=ueEmiDM94IE&t=2545s): 200 ms at 120 Hz requires 24 correction frames. | Use a bounded 24-frame replay and expose the count in both UI and tests. |
 | Adapted | [47:43–48:08](https://www.youtube.com/watch?v=ueEmiDM94IE&t=2863s): the speaker would investigate penetration depth before simply choosing 120 Hz. | Add swept time-of-impact as an explicitly adapted comparison, not as claimed Rocket League code. |
 
-## Generated artifacts
+## Generated proof of concept
 
 ### Contact phase
 

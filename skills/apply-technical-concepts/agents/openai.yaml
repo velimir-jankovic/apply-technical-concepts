@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apply Technical Concepts"
+  short_description: "Audit or implement concepts from technical sources"
+  default_prompt: "Use $apply-technical-concepts to apply the relevant concepts from these technical sources by auditing the current code or implementing and validating the requested behavior."

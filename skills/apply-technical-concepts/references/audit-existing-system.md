@@ -1,11 +1,11 @@
-# Audit an Existing System
+# Audit Existing Code Against Technical Concepts
 
-Use this workflow when technical videos are evidence for reviewing an existing repository or runtime. Treat each source as a context-specific design report, not as a standard the target must imitate.
+Use this workflow when concepts from technical videos inform a review of an existing repository or runtime. Make actionable, validated findings the primary output. Keep source evidence proportionate: it proves the concept and interpretation but is not the audit deliverable. Treat each source as a context-specific design report, not as a standard the target must imitate.
 
 ## Contents
 
 - Establish the audit contract
-- Build a source ledger
+- Build compact source proof
 - Map the target system
 - Apply an applicability gate
 - Form and test findings
@@ -20,9 +20,9 @@ Use this workflow when technical videos are evidence for reviewing an existing r
 4. Define the available proof surfaces: source inspection, existing tests, safe diagnostics, traces, captures, simulations, or benchmarks.
 5. Record important limitations such as missing runtime access, unavailable servers, incomplete transcripts, or stale talks.
 
-## Build a source ledger
+## Build compact source proof
 
-Create one ledger entry per relevant claim:
+Create one entry per concept that could materially affect the audit:
 
 | Field | Content |
 | --- | --- |

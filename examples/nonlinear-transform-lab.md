@@ -1,6 +1,6 @@
-# Forward test: Nonlinear Transform Lab
+# Proof of concept: Nonlinear Transform Lab
 
-This independent task tested whether the skill could turn a math-heavy conference talk into a faithful, useful artifact without being given an expected implementation.
+This independent forward test asked the skill to implement a concept from a math-heavy conference talk without being given an expected solution.
 
 ## Input
 
@@ -8,7 +8,7 @@ This independent task tested whether the skill could turn a math-heavy conferenc
 - **Task:** Build the smallest runnable interactive prototype demonstrating the talk's most reusable techniques, based on the video itself.
 - **Context supplied:** The skill, the video URL, and the neutral task above.
 
-## Evidence-to-implementation chain
+## Concept-to-implementation trace
 
 | Class | Video evidence | Resulting decision |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ This independent task tested whether the skill could turn a math-heavy conferenc
 | Stated + shown | [20:56–23:24](https://www.youtube.com/watch?v=mr5xkf6zSzk&t=1256s): blend adjacent powers and derive smoothstep by mixing smooth start and stop using `t`. | Implement both techniques with exact-reference overlays and tests. |
 | Adapted | [23:32–24:45](https://www.youtube.com/watch?v=mr5xkf6zSzk&t=1412s): compose an arch from `t(1-t)`. | Scale it to `4t(1-t)` so the visualization has a normalized peak of `1`; label the change explicitly. |
 
-## Generated artifact
+## Generated proof of concept
 
 ![Interactive nonlinear transform lab](assets/nonlinear-transform-lab.png)
 
