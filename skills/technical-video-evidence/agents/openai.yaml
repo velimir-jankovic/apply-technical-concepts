@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Video Evidence"
+  short_description: "Turn technical videos into verifiable engineering"
+  default_prompt: "Use $technical-video-evidence to study these technical videos and produce timestamped, evidence-backed analysis, implementation, or repository audit."
