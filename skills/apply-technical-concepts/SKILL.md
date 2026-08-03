@@ -1,6 +1,8 @@
 ---
 name: apply-technical-concepts
 description: Extract technical concepts from one or more accessible videos or local video files and apply them to real repositories by auditing existing code or implementing and adapting new behavior. Use when asked to review a system against conference talks, tutorials, lectures, screen recordings, gameplay demonstrations, or other technical videos, or to implement techniques demonstrated in those sources. Build only the timestamped transcript and frame provenance needed to prove the concept and interpretation, inspect visuals with native image understanding without OCR, and validate conclusions in the target repository or runtime.
+license: MIT
+compatibility: Requires Python 3.10+, FFmpeg, and FFprobe for video extraction. URL inputs additionally require yt-dlp. faster-whisper is optional when captions are unavailable.
 ---
 
 # Apply Technical Concepts

@@ -1,109 +1,108 @@
 # Apply Technical Concepts
 
-Audit existing code or implement new behavior from concepts demonstrated in technical talks, tutorials, and videos.
-
 [![Validate](https://github.com/velimir-jankovic/apply-technical-concepts/actions/workflows/validate.yml/badge.svg)](https://github.com/velimir-jankovic/apply-technical-concepts/actions/workflows/validate.yml)
+[![skills.sh](https://skills.sh/b/velimir-jankovic/apply-technical-concepts)](https://skills.sh/velimir-jankovic/apply-technical-concepts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-`apply-technical-concepts` is a Codex skill for moving from a demonstrated engineering concept to a real codebase. Its primary output is either an actionable repository audit or a working implementation. Timestamped transcript and frame evidence is retained only to prove that the concept was interpreted faithfully.
+Conference talks are easy to nod along to and surprisingly hard to use. This
+skill asks Codex to do the second part.
 
-## Outcomes
-
-### Audit existing code
-
-Use one or more technical sources as context-specific reference lenses. The skill maps applicable concepts to exact code paths, tests, traces, and runtime behavior. It separates confirmed defects from risks, opportunities, aligned decisions, non-applicable advice, and unknowns.
-
-A confirmed finding requires:
-
-1. source proof for the concept;
-2. exact evidence from the target system;
-3. a safe validation result.
-
-### Implement or adapt a concept
-
-Translate an applicable concept into repository-native acceptance criteria, implement the smallest production-quality vertical slice, and validate it in the project's real runtime. Source architecture is adapted to the target's topology and constraints rather than copied blindly.
-
-## How it works
-
-```text
-technical source
-      ↓
-applicable concept + assumptions
-      ↓
-target repository and acceptance criteria
-      ↓
-audit findings or working implementation
-      ↓
-tests, runtime proof, and explicit limitations
-```
-
-The supporting extractor reads accessible captions, detects scene changes, and obtains exact frames or short bursts when diagrams, code, graphs, animation, or behavior matter. Frames are interpreted with the agent's native vision; OCR is deliberately not used.
-
-Important decisions are classified as **stated**, **shown**, **inferred**, or **adapted**. Evidence collection stays proportionate and must never replace delivering the requested review or implementation.
+Give it a technical video and a repository. It reads the transcript, pulls the
+few frames that matter, and then either audits the existing code or implements a
+bounded slice of the idea. The end result has to survive tests in the target
+project. A pile of timestamps is not a result.
 
 ## Install
 
-Ask Codex to install the skill from:
+```console
+npx skills add velimir-jankovic/apply-technical-concepts -g -a codex
+```
+
+Or ask Codex to install the skill from this repository:
 
 ```text
 https://github.com/velimir-jankovic/apply-technical-concepts/tree/main/skills/apply-technical-concepts
 ```
 
-Or clone the repository and copy `skills/apply-technical-concepts` into your Codex skills directory:
+Video extraction needs Python 3.10+, FFmpeg, and FFprobe. URL inputs also need
+`yt-dlp`, either as an executable or Python module. Captions are preferred;
+`faster-whisper` is an optional fallback when a video has none.
 
-```console
-git clone https://github.com/velimir-jankovic/apply-technical-concepts.git
-cp -R apply-technical-concepts/skills/apply-technical-concepts ~/.codex/skills/
-```
+## Try it
 
-Video extraction requires Python 3.10+, FFmpeg, and FFprobe. URL inputs additionally require the `yt-dlp` executable or Python module. `faster-whisper` is an optional fallback when captions are unavailable.
-
-## Use
-
-Audit:
+For an implementation:
 
 ```text
-Use $apply-technical-concepts to review this repository against these networking talks. Treat each talk as a context-specific reference, keep the audit read-only, and require source proof, exact local evidence, and validation for confirmed findings.
+Use $apply-technical-concepts to study this talk and implement the applicable
+prediction and reconciliation idea in this repository. Adapt it to the existing
+architecture and prove it under bad-network conditions.
 ```
 
-Implementation:
+For a read-only audit:
 
 ```text
-Use $apply-technical-concepts to study this networking talk and implement the applicable prediction and reconciliation concept in the current project. Follow repository architecture, adapt the design explicitly, and verify it under realistic bad-network conditions.
+Use $apply-technical-concepts to review this repository against this talk. Keep
+the audit read-only. Separate confirmed defects from risks, good existing
+decisions, non-applicable advice, and things we cannot prove yet.
 ```
 
-## Proofs of concept
+The distinction matters: asking for a review does not quietly authorize a fix.
 
-The skill was forward-tested in fresh tasks that received only the skill, a source video, and a neutral outcome—not an intended solution.
+## Did the frames actually help?
 
-### Nonlinear Transform Lab
+That was the first thing I wanted to know. A transcript can already carry most
+of a technical talk, so frame extraction has to earn its keep.
 
-[![Interactive nonlinear transform lab](examples/assets/nonlinear-transform-lab.png)](examples/nonlinear-transform-lab.md)
+The [World Rewind Lab](https://world-rewind-lab.velimirj1.chatgpt.site) is the
+clean test. Jared Cone's Rocket League talk explains client correction in the
+transcript. Around 39:45, the nearby slides show the missing dependency as a
+sequence: restore every interacting actor, then run the physics scene forward.
+That became a deliberately broken replay which rewinds the car but leaves the
+ball in the present. The collision diverges. Rewinding both bodies matches the
+server timeline exactly.
 
-A GDC math concept became a dependency-free interactive implementation covering normalization, range mapping, smooth start/stop, a derived smoothstep, fractional-power approximation, and a composed pulse. Five deterministic tests and desktop/mobile browser verification passed. One contradictory formula was excluded rather than silently repaired.
+[![World Rewind Lab](examples/assets/world-rewind-lab-social.png)](https://world-rewind-lab.velimirj1.chatgpt.site)
 
-[Read the proof of concept →](examples/nonlinear-transform-lab.md)
+[Open the lab](https://world-rewind-lab.velimirj1.chatgpt.site) ·
+[Read its source](https://github.com/velimir-jankovic/world-rewind-lab) ·
+[Read the case study](examples/world-rewind-lab.md)
 
-### Rocket Science Lab
+The public lab is a clean-room teaching model built from the public talk. It is
+not Rocket League physics and does not use code from another project.
 
-[![Fixed-step contact comparison](examples/assets/rocket-contact-lab.png)](examples/rocket-science-lab.md)
+## What the skill keeps straight
 
-A complex Rocket League physics concept became a deliberately small contact and reconciliation implementation. It demonstrates step-boundary sensitivity and why correction must rewind every interacting actor, with five deterministic tests and reviewed browser captures—without claiming production parity.
+- **Stated:** the speaker says it.
+- **Shown:** the diagram, code, graph, or behavior is visible.
+- **Inferred:** the source leaves a gap and the implementation has to bridge it.
+- **Adapted:** the target project needs a deliberate change to the original
+  design.
 
-[Read the proof of concept →](examples/rocket-science-lab.md)
+That vocabulary prevents a useful adaptation from being passed off as a fact
+from the source.
 
-These are standalone proofs of concept because the forward-test prompts requested fresh prototypes. The same skill's implementation mode targets real repositories and explicitly forbids substituting a toy artifact unless the user asks for one.
+For audits, a confirmed finding needs all three: source evidence, an exact local
+code path or runtime observation, and a safe validation result. Architectural
+resemblance alone is not enough.
+
+## Another forward test
+
+The [Nonlinear Transform Lab](examples/nonlinear-transform-lab.md) started with
+a math-heavy GDC talk and a neutral request for the smallest runnable artifact.
+It produced six inspectable transforms and five deterministic tests. One formula
+on a slide contradicted its graph, so the skill recorded the contradiction and
+left that technique out instead of guessing a repair.
 
 ## Repository layout
 
 ```text
-skills/apply-technical-concepts/  Installable Codex skill
-examples/                          Forward-tested proofs of concept
-.github/workflows/                 Extractor self-test
+skills/apply-technical-concepts/  installable skill and extractor
+examples/                         public forward-test notes
+.github/workflows/                extractor and spec validation
 ```
 
-Extracted source videos, transcripts, and source frames are intentionally not published. The examples contain concise paraphrases, timestamp links, generated artifact screenshots, and validation results.
-
-## License
+Downloaded videos, full transcripts, and source frames stay out of the
+repository. The examples publish short paraphrases, timestamp links, generated
+artifacts, and test results.
 
 [MIT](LICENSE)

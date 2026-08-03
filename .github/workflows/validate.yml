@@ -8,6 +8,18 @@ permissions:
   contents: read
 
 jobs:
+  skill-spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the Agent Skills reference validator
+        run: pip install "git+https://github.com/agentskills/agentskills.git@38a2ff82958afee88dadf4831509e6f7e9d8ef4e#subdirectory=skills-ref"
+      - name: Validate skill metadata
+        run: skills-ref validate skills/apply-technical-concepts
+
   extractor-self-test:
     runs-on: ubuntu-latest
     steps:
