@@ -1,5 +1,8 @@
 # Proof of concept: Rocket Science Lab
 
+> A newer version of this experiment now has runnable source and a live build:
+> [World Rewind Lab](world-rewind-lab.md).
+
 This independent forward test asked the skill to implement a proportionate concept from a complex production talk instead of attempting a superficial Rocket League clone.
 
 ## Input
